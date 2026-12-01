@@ -1,0 +1,2 @@
+# Tools left out of the MCP listing, reached through databricks_call.
+# Generated from james-is-an-ai scripts/usage/cut_list.py (#3599).
