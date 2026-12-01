@@ -67,9 +67,7 @@ def test_fallback_runs_the_hidden_tool():
 
     async def go():
         async with Client(mcp) as c:
-            r = await c.call_tool(
-                "databricks_call", {"name": "alpha", "args": {"x": 1}}
-            )
+            r = await c.call_tool("databricks_call", {"name": "alpha", "args": {"x": 1}})
             return r.data
 
     assert asyncio.run(go()) == 2
@@ -100,10 +98,6 @@ def test_shipped_list_names_real_tools():
     """Read-only check against the real server object; install is NOT called."""
     from databricks_mcp_server.server import mcp as real
 
-    known = {
-        k.split(":", 1)[1].split("@", 1)[0]
-        for k in real.local_provider._components
-        if k.startswith("tool:")
-    }
+    known = {k.split(":", 1)[1].split("@", 1)[0] for k in real.local_provider._components if k.startswith("tool:")}
     assert fallback.load_hidden() <= known
     assert fallback.FALLBACK not in known

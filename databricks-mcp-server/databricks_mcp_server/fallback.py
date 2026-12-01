@@ -40,16 +40,10 @@ def install(mcp, hidden: set[str]) -> None:
     if not hidden:
         return
     provider = mcp.local_provider
-    known = {
-        key.split(":", 1)[1].split("@", 1)[0]
-        for key in provider._components
-        if key.startswith("tool:")
-    }
+    known = {key.split(":", 1)[1].split("@", 1)[0] for key in provider._components if key.startswith("tool:")}
     unknown = hidden - known
     if unknown:
-        raise ValueError(
-            f"hidden_tools.txt names tools that do not exist: {sorted(unknown)}"
-        )
+        raise ValueError(f"hidden_tools.txt names tools that do not exist: {sorted(unknown)}")
     if FALLBACK in hidden:
         raise ValueError(f"{FALLBACK} cannot hide itself")
     names = sorted(hidden)
