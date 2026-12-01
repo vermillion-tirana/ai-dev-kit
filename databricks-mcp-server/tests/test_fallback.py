@@ -67,7 +67,9 @@ def test_fallback_runs_the_hidden_tool():
 
     async def go():
         async with Client(mcp) as c:
-            r = await c.call_tool("databricks_call", {"name": "alpha", "args": {"x": 1}})
+            r = await c.call_tool(
+                "databricks_call", {"name": "alpha", "args": {"x": 1}}
+            )
             return r.data
 
     assert asyncio.run(go()) == 2
