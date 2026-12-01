@@ -97,6 +97,10 @@ def main(argv=None):
         default=int(os.environ.get("DATABRICKS_MCP_PORT", DEFAULT_PORT)),
     )
     args = parser.parse_args(argv)
+    # Serve time only: importing the server package must keep every tool listed.
+    from databricks_mcp_server import fallback
+
+    fallback.install(mcp, fallback.load_hidden())
     if args.transport == "http":
         # Loopback only — this process holds Databricks workspace credentials.
         from starlette.middleware import Middleware
